@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan PJOK Ceria Kelas 3 SD</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+    }
+    .font-title {
+      font-family: 'Fredoka One', cursive;
+    }
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-bounce-slow {
+      animation: bounce-slow 3s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+    .pulse-effect {
+      animation: pulse-ring 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-100 to-indigo-100 min-h-screen text-slate-800 flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur shadow-md py-4 px-6 sticky top-0 z-50 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="bg-emerald-500 p-2 rounded-xl text-white shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-title text-emerald-600 text-lg md:text-2xl leading-none">PJOK CERIA</h1>
+        <p class="text-xs text-slate-500 font-bold">Kelas 3 Sekolah Dasar</p>
+      </div>
+    </div>
+
+    <!-- Skor & Progress Tracker -->
+    <div class="flex items-center gap-4">
+      <div id="player-badge" class="hidden md:flex items-center gap-2 bg-amber-100 text-amber-700 px-3 py-1.5 rounded-full text-sm font-bold border border-amber-200">
+        <span class="text-lg">🏆</span> <span id="display-badge-name">Pemenang Cilik</span>
+      </div>
+      <div class="flex items-center gap-1.5 bg-yellow-100 border border-yellow-200 px-3 py-1.5 rounded-full">
+        <span class="text-xl">⭐️</span>
+        <span id="global-score" class="font-title text-yellow-700 text-lg">0</span>
+      </div>
+      <button id="toggle-sound" onclick="game.toggleSound()" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition text-lg" title="Matikan/Nyalakan Suara">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-grow container mx-auto px-4 py-6 max-w-4xl flex items-center justify-center">
+
+    <!-- Screen 1: Selamat Datang / Registrasi Nama -->
+    <div id="screen-welcome" class="bg-white rounded-3xl p-6 md:p-10 shadow-xl border-4 border-emerald-400 w-full text-center transition-all duration-300">
+      <span class="text-6xl md:text-7xl animate-bounce-slow inline-block mb-4">🏃‍♂️🤸‍♀️🏊‍♂️🍍</span>
+      <h2 class="font-title text-3xl md:text-5xl text-emerald-600 mb-2">Petualangan PJOK Ceria!</h2>
+      <p class="text-slate-600 font-medium text-sm md:text-base mb-6 max-w-lg mx-auto">
+        Halo anak hebat! Mari bertualang melewati 4 zona olahraga dan hidup sehat yang seru. Jawab pertanyaan, selesaikan misi, dan raih medali emasmu!
+      </p>
+
+      <div class="bg-slate-50 p-6 rounded-2xl max-w-md mx-auto border-2 border-dashed border-slate-300 mb-6">
+        <label for="player-name" class="block text-slate-700 font-bold text-left mb-2">Tulis Namamu di Sini:</label>
+        <input type="text" id="player-name" placeholder="Contoh: Budi Prasetyo" 
+          class="w-full px-4 py-3 rounded-xl border-2 border-emerald-300 focus:outline-none focus:ring-4 focus:ring-emerald-200 font-bold text-center text-lg placeholder:text-slate-400">
+        
+        <label class="block text-slate-700 font-bold text-left mt-4 mb-2">Pilih Avatarmu:</label>
+        <div class="grid grid-cols-4 gap-3">
+          <button onclick="game.selectAvatar('🤸‍♀️')" class="avatar-btn p-3 bg-white hover:bg-emerald-50 border-2 border-slate-200 rounded-xl text-3xl transition" id="avatar-1">🤸‍♀️</button>
+          <button onclick="game.selectAvatar('🏊‍♂️')" class="avatar-btn p-3 bg-white hover:bg-emerald-50 border-2 border-slate-200 rounded-xl text-3xl transition" id="avatar-2">🏊‍♂️</button>
+          <button onclick="game.selectAvatar('🏃‍♂️')" class="avatar-btn p-3 bg-white hover:bg-emerald-50 border-2 border-slate-200 rounded-xl text-3xl transition" id="avatar-3">🏃‍♂️</button>
+          <button onclick="game.selectAvatar('🍎')" class="avatar-btn p-3 bg-white hover:bg-emerald-50 border-2 border-slate-200 rounded-xl text-3xl transition" id="avatar-4">🍎</button>
+        </div>
+      </div>
+
+      <button onclick="game.startAdventure()" class="px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-title text-xl md:text-2xl shadow-lg hover:shadow-emerald-200 transition-all transform hover:-translate-y-1 pulse-effect">
+        MULAI PETUALANGAN! 🚀
+      </button>
+    </div>
+
+    <!-- Screen 2: Peta Dashboard Zona -->
+    <div id="screen-map" class="hidden w-full transition-all duration-300">
+      <div class="text-center mb-6">
+        <h3 class="font-title text-2xl md:text-3xl text-indigo-800">Peta Tantangan PJOK</h3>
+        <p class="text-slate-600 font-semibold">Pilihlah salah satu pulau zona di bawah ini untuk memulai!</p>
+      </div>
+
+      <!-- Grid Peta Pulau -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Pulau A -->
+        <div onclick="game.enterZone('A')" class="group cursor-pointer bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-4 border-amber-300 hover:border-amber-400 transition transform hover:-translate-y-1 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 text-8xl opacity-15 select-none transition group-hover:scale-110">🎶</div>
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-bold">ZONA A</span>
+              <span id="star-zone-A" class="text-amber-500 font-bold">⭐⭐⭐</span>
+            </div>
+            <h4 class="font-title text-xl text-amber-700 mb-1">Gerak Berirama (Senam Irama)</h4>
+            <p class="text-sm text-slate-500 font-semibold mb-4">Belajar langkah kaki ceria, ayunan lengan, dan ketukan irama musik senam yang gembira!</p>
+          </div>
+          <button class="w-full py-2.5 bg-amber-400 group-hover:bg-amber-500 text-white font-title rounded-xl transition">Jelajahi Pulau! 🏃‍♀️</button>
+        </div>
+
+        <!-- Pulau B -->
+        <div onclick="game.enterZone('B')" class="group cursor-pointer bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-4 border-sky-300 hover:border-sky-400 transition transform hover:-translate-y-1 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 text-8xl opacity-15 select-none transition group-hover:scale-110">🏊‍♂️</div>
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="bg-sky-100 text-sky-800 text-xs px-3 py-1 rounded-full font-bold">ZONA B</span>
+              <span id="star-zone-B" class="text-sky-500 font-bold">⭐⭐⭐</span>
+            </div>
+            <h4 class="font-title text-xl text-sky-700 mb-1">Permainan & Olahraga Air</h4>
+            <p class="text-sm text-slate-500 font-semibold mb-4">Mengetahui cara meluncur, gerakan gaya dada (katak), dan aturan keselamatan berenang.</p>
+          </div>
+          <button class="w-full py-2.5 bg-sky-400 group-hover:bg-sky-500 text-white font-title rounded-xl transition">Berenang Sekarang! 🌊</button>
+        </div>
+
+        <!-- Pulau C -->
+        <div onclick="game.enterZone('C')" class="group cursor-pointer bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-4 border-red-300 hover:border-red-400 transition transform hover:-translate-y-1 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 text-8xl opacity-15 select-none transition group-hover:scale-110">💪</div>
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full font-bold">ZONA C</span>
+              <span id="star-zone-C" class="text-red-500 font-bold">⭐⭐⭐</span>
+            </div>
+            <h4 class="font-title text-xl text-red-700 mb-1">Kebugaran Jasmani Sehat</h4>
+            <p class="text-sm text-slate-500 font-semibold mb-4">Bantu karakter berlatih push-up, sit-up, serta melatih kekuatan dan daya tahan otot.</p>
+          </div>
+          <button class="w-full py-2.5 bg-red-400 group-hover:bg-red-500 text-white font-title rounded-xl transition">Uji Kekuatan! 🔥</button>
+        </div>
+
+        <!-- Pulau D -->
+        <div onclick="game.enterZone('D')" class="group cursor-pointer bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-4 border-emerald-300 hover:border-emerald-400 transition transform hover:-translate-y-1 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 text-8xl opacity-15 select-none transition group-hover:scale-110">🍎</div>
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold">ZONA D</span>
+              <span id="star-zone-D" class="text-emerald-500 font-bold">⭐⭐⭐</span>
+            </div>
+            <h4 class="font-title text-xl text-emerald-700 mb-1">Gizi Seimbang & Hidup Sehat</h4>
+            <p class="text-sm text-slate-500 font-semibold mb-4">Mari menyusun piring gizi seimbang, memilih tidur cukup, serta menjaga jantung kita!</p>
+          </div>
+          <button class="w-full py-2.5 bg-emerald-400 group-hover:bg-emerald-500 text-white font-title rounded-xl transition">Pola Hidup Sehat! 🍉</button>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center bg-white p-5 rounded-2xl border border-slate-200">
+        <p class="text-slate-600 font-bold">Selamat berjuang, <span id="display-name" class="text-emerald-600">Pemain Hebat</span>! <span id="player-avatar-icon"></span></p>
+        <button id="claim-cert-btn" onclick="game.checkCertificate()" class="mt-3 px-6 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-title rounded-xl transition shadow hidden">
+          🎁 LIHAT SERTIFIKAT KELULUSAN
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Petualangan Interaktif Zona -->
+    <div id="screen-zone-play" class="hidden w-full transition-all duration-300">
+      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border-4 id-zone-border">
+        <!-- Zone Header -->
+        <div class="flex justify-between items-center border-b pb-4 mb-6">
+          <button onclick="game.backToMap()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition text-sm flex items-center gap-1">
+            ⬅️ Kembali ke Peta
+          </button>
+          <div class="text-right">
+            <span id="zone-tag" class="text-xs px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700">ZONA X</span>
+            <div id="zone-score" class="text-sm font-bold text-slate-500 mt-1">Skor: <span id="zone-score-num">0</span>/100</div>
+          </div>
+        </div>
+
+        <!-- Judul Aktivitas -->
+        <div class="text-center mb-6">
+          <h3 id="play-title" class="font-title text-2xl text-slate-800">Nama Misi PJOK</h3>
+          <p id="play-desc" class="text-slate-500 text-sm font-medium">Instruksi bermain atau penjelasan singkat.</p>
+        </div>
+
+        <!-- Kontainer Kustom untuk Game Tiap Zona -->
+        <div id="interactive-area" class="min-h-[250px] bg-slate-50 rounded-2xl p-4 mb-6 border border-slate-200 flex flex-col justify-center items-center">
+          <!-- Dinamis diisi lewat JavaScript -->
+        </div>
+
+        <!-- Bagian Navigasi Pertanyaan / Tahap -->
+        <div class="flex justify-between items-center pt-4 border-t">
+          <div class="text-sm font-bold text-slate-400">Tahap: <span id="current-step">1</span> / <span id="total-steps">5</span></div>
+          <button id="next-step-btn" onclick="game.nextStep()" class="hidden px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-title transition">
+            Lanjut Petualangan! ➡️
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4: Hasil Zona -->
+    <div id="screen-result" class="hidden bg-white rounded-3xl p-8 shadow-xl border-4 border-indigo-400 w-full text-center transition-all duration-300">
+      <span class="text-6xl inline-block mb-4">🎉</span>
+      <h2 class="font-title text-3xl text-indigo-700 mb-1">Misi Zona Selesai!</h2>
+      <p class="text-slate-600 font-bold mb-4">Kamu telah menyelesaikan tantangan ini dengan baik.</p>
+
+      <div class="bg-indigo-50 p-6 rounded-2xl max-w-sm mx-auto mb-6">
+        <div class="text-slate-500 font-bold mb-1">Nilai yang Kamu Raih:</div>
+        <div id="result-score" class="font-title text-5xl text-indigo-600">80</div>
+        <div id="result-stars" class="text-2xl mt-2 text-yellow-500">⭐⭐⭐</div>
+      </div>
+
+      <p id="result-evaluation" class="text-sm text-slate-600 italic px-4 mb-6">Penilaian menarik berdasarkan poin hasil.</p>
+
+      <button onclick="game.backToMap()" class="px-8 py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl font-title text-lg shadow transition">
+        Kembali ke Peta Utama 🗺️
+      </button>
+    </div>
+
+    <!-- Screen 5: Sertifikat Kelulusan -->
+    <div id="screen-certificate" class="hidden bg-white rounded-3xl p-6 shadow-2xl border-8 border-double border-amber-400 w-full text-center relative overflow-hidden max-w-2xl mx-auto my-6">
+      <!-- Ribbon SVG Background -->
+      <div class="absolute -top-10 -left-10 w-40 h-40 bg-yellow-400 rotate-45 opacity-20"></div>
+      <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-yellow-400 rotate-45 opacity-20"></div>
+
+      <!-- Bingkai Dalam -->
+      <div class="border-4 border-dashed border-amber-300 rounded-2xl p-6 md:p-10 relative">
+        <span class="text-5xl">🎖️</span>
+        <h2 class="font-title text-3xl md:text-4xl text-amber-700 mt-2">SERTIFIKAT KELULUSAN</h2>
+        <p class="text-slate-500 text-xs tracking-widest font-bold uppercase mt-1">Superstar Kebugaran PJOK Cilik</p>
+
+        <div class="my-6">
+          <p class="text-xs text-slate-400">Diberikan dengan bangga kepada:</p>
+          <p id="cert-player-name" class="font-title text-2xl md:text-3xl text-slate-800 underline decoration-emerald-500 decoration-wavy my-2">BUDI PRASETYO</p>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">
+            Atas keberanian, kecerdasan, dan kekuatannya dalam menaklukkan seluruh pulau tantangan PJOK Kelas 3 SD dengan nilai luar biasa!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 border-t border-dashed border-slate-300 pt-6 max-w-sm mx-auto">
+          <div>
+            <span class="text-xs text-slate-400 block">Total Bintang:</span>
+            <span id="cert-stars" class="font-bold text-slate-700 text-lg">⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block">Total Skor:</span>
+            <span id="cert-score" class="font-title text-lg text-emerald-600">400</span>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-center gap-4">
+          <button onclick="window.print()" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-lg transition shadow">
+            🖨️ Cetak / Simpan PDF
+          </button>
+          <button onclick="game.backToMap()" class="px-5 py-2.5 bg-slate-500 hover:bg-slate-600 text-white text-xs font-bold rounded-lg transition shadow">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-4 text-center text-xs font-semibold">
+    <p>© 2026 Petualangan PJOK Kelas 3 SD. Dirancang untuk Kebahagiaan & Kebugaran Anak.</p>
+  </footer>
+
+  <!-- Modal Penjelasan/Jawaban -->
+  <div id="explanation-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl p-6 max-w-md w-full border-4 border-emerald-400 shadow-2xl transform scale-95 transition-all">
+      <div class="text-center">
+        <span id="modal-icon" class="text-5xl block mb-2">💡</span>
+        <h4 id="modal-title" class="font-title text-2xl text-slate-800">Hebat Sekali!</h4>
+        <p id="modal-text" class="text-slate-600 mt-2 mb-6">Ini adalah penjelasan ilmiah yang seru.</p>
+        <button onclick="game.closeModal()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-title rounded-xl transition">
+          Siap Lanjut! 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- WEB AUDIO ENGINE ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playBeep(type) {
+      if (!game.soundOn) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          // Melodi gembira beruntun
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.45);
+        } else if (type === 'wrong') {
+          // Bunyi mendengung rendah kecewa
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else if (type === 'win') {
+          // Melodi kemenangan ceria
+          const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.type = 'sine';
+            o.frequency.value = freq;
+            g.gain.setValueAtTime(0.1, audioCtx.currentTime + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.08 + 0.3);
+            o.start(audioCtx.currentTime + i * 0.08);
+            o.stop(audioCtx.currentTime + i * 0.08 + 0.3);
+          });
+        } else {
+          // Klik standar
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.1);
+        }
+      } catch (e) {
+        console.log("Audio Error:", e);
+      }
+    }
+
+    // --- GAME ENGINE STATE ---
+    const game = {
+      playerName: "Pemain Cilik",
+      playerAvatar: "🤸‍♀️",
+      soundOn: true,
+      currentZone: '',
+      currentStep: 0,
+      zoneScore: 0,
+      scores: { A: 0, B: 0, C: 0, D: 0 },
+      completedZones: { A: false, B: false, C: false, D: false },
+
+      toggleSound() {
+        this.soundOn = !this.soundOn;
+        document.getElementById('toggle-sound').innerText = this.soundOn ? '🔊' : '🔇';
+      },
+
+      selectAvatar(avatar) {
+        this.playerAvatar = avatar;
+        document.querySelectorAll('.avatar-btn').forEach(btn => btn.classList.remove('border-emerald-500', 'bg-emerald-100'));
+        if (avatar === '🤸‍♀️') document.getElementById('avatar-1').classList.add('border-emerald-500', 'bg-emerald-100');
+        if (avatar === '🏊‍♂️') document.getElementById('avatar-2').classList.add('border-emerald-500', 'bg-emerald-100');
+        if (avatar === '🏃‍♂️') document.getElementById('avatar-3').classList.add('border-emerald-500', 'bg-emerald-100');
+        if (avatar === '🍎') document.getElementById('avatar-4').classList.add('border-emerald-500', 'bg-emerald-100');
+        playBeep('click');
+      },
+
+      startAdventure() {
+        const inputName = document.getElementById('player-name').value.trim();
+        if (inputName) this.playerName = inputName;
+        
+        document.getElementById('display-name').innerText = this.playerName;
+        document.getElementById('player-avatar-icon').innerText = this.playerAvatar;
+        
+        // Sembunyikan welcome screen, tampilkan peta
+        document.getElementById('screen-welcome').classList.add('hidden');
+        document.getElementById('screen-map').classList.remove('hidden');
+        playBeep('win');
+        this.updateGlobalDisplay();
+      },
+
+      updateGlobalDisplay() {
+        // Hitung total nilai & bintang
+        let totalScore = Object.values(this.scores).reduce((a, b) => a + b, 0);
+        document.getElementById('global-score').innerText = totalScore;
+
+        // Ubah badge sesuai skor
+        let badge = "Pemenang Cilik 🏅";
+        if (totalScore >= 350) badge = "Legenda PJOK Cilik 👑";
+        else if (totalScore >= 250) badge = "Bintang Kebugaran 🌟";
+        else if (totalScore >= 150) badge = "Pemain Unggul 🏅";
+        document.getElementById('display-badge-name').innerText = badge;
+
+        // Update Bintang di Peta
+        const renderStars = (score) => {
+          if (score >= 90) return "⭐⭐⭐";
+          if (score >= 70) return "⭐⭐";
+          if (score >= 50) return "⭐";
+          return "❌ Belum Lulus";
+        };
+
+        ['A', 'B', 'C', 'D'].forEach(zone => {
+          document.getElementById(`star-zone-${zone}`).innerText = this.completedZones[zone] 
+            ? renderStars(this.scores[zone]) 
+            : "⏳ Belum Mulai";
+        });
+
+        // Tampilkan tombol sertifikat jika semua zona selesai
+        if (Object.values(this.completedZones).every(v => v === true)) {
+          document.getElementById('claim-cert-btn').classList.remove('hidden');
+        }
+      },
+
+      enterZone(zoneLetter) {
+        playBeep('click');
+        this.currentZone = zoneLetter;
+        this.currentStep = 0;
+        this.zoneScore = 0;
+
+        // Atur border warna yang sesuai dengan tema pulau
+        const cardBorder = document.querySelector('.id-zone-border');
+        cardBorder.className = cardBorder.className.replace(/border-\w+-\d+/, '');
+        
+        let borderClass = 'border-amber-400';
+        let tagClass = 'bg-amber-100 text-amber-800';
+        let zoneTagText = 'ZONA A: SENAM IRAMA';
+
+        if (zoneLetter === 'B') {
+          borderClass = 'border-sky-400';
+          tagClass = 'bg-sky-100 text-sky-800';
+          zoneTagText = 'ZONA B: OLAHRAGA AIR';
+        } else if (zoneLetter === 'C') {
+          borderClass = 'border-red-400';
+          tagClass = 'bg-red-100 text-red-800';
+          zoneTagText = 'ZONA C: KEBUGARAN';
+        } else if (zoneLetter === 'D') {
+          borderClass = 'border-emerald-400';
+          tagClass = 'bg-emerald-100 text-emerald-800';
+          zoneTagText = 'ZONA D: HIDUP SEHAT';
+        }
+
+        cardBorder.classList.add(borderClass);
+        document.getElementById('zone-tag').className = `text-xs px-2.5 py-1 rounded-full font-bold ${tagClass}`;
+        document.getElementById('zone-tag').innerText = zoneTagText;
+
+        document.getElementById('screen-map').classList.add('hidden');
+        document.getElementById('screen-zone-play').classList.remove('hidden');
+
+        this.loadStep();
+      },
+
+      backToMap() {
+        playBeep('click');
+        document.getElementById('screen-zone-play').classList.add('hidden');
+        document.getElementById('screen-result').classList.add('hidden');
+        document.getElementById('screen-certificate').classList.add('hidden');
+        document.getElementById('screen-map').classList.remove('hidden');
+        this.updateGlobalDisplay();
+      },
+
+      // TAHAP DETAIL GAME DALAM SETIAP ZONA
+      loadStep() {
+        document.getElementById('next-step-btn').classList.add('hidden');
+        document.getElementById('zone-score-num').innerText = this.zoneScore;
+        
+        const stepsData = zonesData[this.currentZone];
+        document.getElementById('current-step').innerText = this.currentStep + 1;
+        document.getElementById('total-steps').innerText = stepsData.length;
+
+        const step = stepsData[this.currentStep];
+        document.getElementById('play-title').innerText = step.title;
+        document.getElementById('play-desc').innerText = step.desc;
+
+        // Render gameplay custom ke kontainer
+        const container = document.getElementById('interactive-area');
+        container.innerHTML = ''; // Kosongkan dulu
+
+        if (step.type === 'multiple-choice') {
+          this.renderMultipleChoice(step, container);
+        } else if (step.type === 'drag-and-drop') {
+          this.renderDragAndDrop(step, container);
+        } else if (step.type === 'interactive-action') {
+          this.renderInteractiveAction(step, container);
+        } else if (step.type === 'image-identify') {
+          this.renderImageIdentify(step, container);
+        }
+      },
+
+      renderMultipleChoice(step, container) {
+        const quizDiv = document.createElement('div');
+        quizDiv.className = "w-full max-w-lg";
+
+        // Konten kuis
+        const qText = document.createElement('p');
+        qText.className = "text-base md:text-lg font-bold text-slate-700 mb-4 text-center";
+        qText.innerText = step.question;
+        quizDiv.appendChild(qText);
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+
+        step.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = "p-3.5 bg-white hover:bg-slate-100 border-2 border-slate-200 hover:border-indigo-300 rounded-2xl font-semibold text-slate-700 text-sm md:text-base text-left transition transform active:scale-95 shadow-sm";
+          btn.innerText = opt;
+          btn.onclick = () => this.checkChoiceAnswer(btn, opt, step.correct, step.explanation);
+          optionsGrid.appendChild(btn);
+        });
+
+        quizDiv.appendChild(optionsGrid);
+        container.appendChild(quizDiv);
+      },
+
+      checkChoiceAnswer(btnElement, selectedOpt, correctOpt, explanation) {
+        // Kunci tombol lain
+        const buttons = btnElement.parentNode.querySelectorAll('button');
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (selectedOpt === correctOpt) {
+          btnElement.className = btnElement.className.replace('bg-white hover:bg-slate-100 border-slate-200', 'bg-emerald-100 border-emerald-500 text-emerald-800');
+          this.zoneScore += 20;
+          playBeep('correct');
+          this.showModal('Selamat! Kamu Benar 🎉', explanation, '🌟');
+        } else {
+          btnElement.className = btnElement.className.replace('bg-white hover:bg-slate-100 border-slate-200', 'bg-red-100 border-red-500 text-red-800');
+          // Cari tombol yang benar untuk disorot
+          buttons.forEach(btn => {
+            if (btn.innerText === correctOpt) {
+              btn.className = btn.className.replace('bg-white hover:bg-slate-100 border-slate-200', 'bg-emerald-100 border-emerald-500 text-emerald-800');
+            }
+          });
+          playBeep('wrong');
+          this.showModal('Kurang Tepat, Ayoo Belajar! 💡', explanation, '📚');
+        }
+
+        document.getElementById('zone-score-num').innerText = this.zoneScore;
+        document.getElementById('next-step-btn').classList.remove('hidden');
+      },
+
+      renderDragAndDrop(step, container) {
+        // Tipe game mengelompokkan / menyusun
+        const gameDiv = document.createElement('div');
+        gameDiv.className = "w-full max-w-xl flex flex-col items-center gap-4";
+
+        const introText = document.createElement('p');
+        introText.className = "text-sm font-bold text-slate-500 text-center mb-2";
+        introText.innerText = "Ketuk kategori tujuan di bawah, lalu ketuk item di atas untuk mengelompokkannya!";
+        gameDiv.appendChild(introText);
+
+        // Sumber item
+        const itemsContainer = document.createElement('div');
+        itemsContainer.className = "flex flex-wrap gap-2 justify-center py-4 bg-slate-100 w-full rounded-xl p-3 mb-2 min-h-[60px]";
+
+        // Target pengelompokan
+        const targetsContainer = document.createElement('div');
+        targetsContainer.className = "grid grid-cols-2 gap-4 w-full";
+
+        let selectedItem = null;
+        let itemsCount = step.items.length;
+        let correctMatches = 0;
+
+        // Render targets
+        step.targets.forEach(tar => {
+          const tarDiv = document.createElement('div');
+          tarDiv.className = "bg-white p-4 rounded-2xl border-2 border-slate-200 text-center flex flex-col gap-2 min-h-[120px] transition hover:border-indigo-400 cursor-pointer";
+          tarDiv.innerHTML = `<h5 class="font-title text-sm text-slate-600 border-b pb-1">${tar.name}</h5><div class="flex flex-col gap-1 text-xs font-bold text-slate-700"></div>`;
+          
+          tarDiv.onclick = () => {
+            if (selectedItem) {
+              const itemText = selectedItem.innerText;
+              const expectedTarget = step.matches[itemText];
+
+              if (expectedTarget === tar.name) {
+                // Benar!
+                const itemLabel = document.createElement('span');
+                itemLabel.className = "bg-emerald-100 text-emerald-800 py-1 px-2 rounded-lg my-0.5 border border-emerald-300";
+                itemLabel.innerText = "✅ " + itemText;
+                tarDiv.querySelector('div').appendChild(itemLabel);
+                
+                selectedItem.remove();
+                selectedItem = null;
+                correctMatches++;
+                playBeep('click');
+
+                if (correctMatches === itemsCount) {
+                  this.zoneScore += 20;
+                  playBeep('correct');
+                  this.showModal('Hebat Sekali! 🎉', step.explanation, '🏆');
+                  document.getElementById('zone-score-num').innerText = this.zoneScore;
+                  document.getElementById('next-step-btn').classList.remove('hidden');
+                }
+              } else {
+                // Salah
+                playBeep('wrong');
+                selectedItem.classList.add('bg-red-200', 'border-red-500');
+                setTimeout(() => {
+                  if(selectedItem) selectedItem.classList.remove('bg-red-200', 'border-red-500');
+                }, 800);
+              }
+            }
+          };
+
+          targetsContainer.appendChild(tarDiv);
+        });
+
+        // Render items
+        step.items.forEach(it => {
+          const itemSpan = document.createElement('button');
+          itemSpan.className = "bg-white hover:bg-indigo-50 border-2 border-slate-200 p-2.5 rounded-xl font-bold text-xs md:text-sm text-slate-700 cursor-pointer transition transform active:scale-95";
+          itemSpan.innerText = it;
+          
+          itemSpan.onclick = () => {
+            playBeep('click');
+            if (selectedItem) {
+              selectedItem.classList.remove('border-indigo-500', 'bg-indigo-50');
+            }
+            selectedItem = itemSpan;
+            itemSpan.classList.add('border-indigo-500', 'bg-indigo-50');
+          };
+
+          itemsContainer.appendChild(itemSpan);
+        });
+
+        gameDiv.appendChild(itemsContainer);
+        gameDiv.appendChild(targetsContainer);
+        container.appendChild(gameDiv);
+      },
+
+      renderInteractiveAction(step, container) {
+        // Tipe game simulasi interaktif (contoh: Ketukan berirama atau sit up clicker)
+        if (this.currentZone === 'A') {
+          // Senam Irama: Game Mencocokkan Ketukan Irama!
+          const gameDiv = document.createElement('div');
+          gameDiv.className = "w-full max-w-sm flex flex-col items-center gap-4 text-center";
+
+          const subText = document.createElement('p');
+          subText.className = "text-sm text-slate-500 font-bold mb-2";
+          subText.innerText = "Tekan tombol ketuk tepat saat lingkaran berirama berada di area hijau!";
+
+          // Rhythm Track Area
+          const track = document.createElement('div');
+          track.className = "w-full h-12 bg-slate-200 rounded-full relative overflow-hidden flex items-center justify-center border-2 border-slate-300";
+          
+          const targetArea = document.createElement('div');
+          targetArea.className = "w-24 h-full bg-emerald-400/80 absolute flex items-center justify-center";
+          track.appendChild(targetArea);
+
+          const dot = document.createElement('div');
+          dot.className = "w-6 h-6 bg-indigo-600 rounded-full absolute shadow-md";
+          track.appendChild(dot);
+
+          let position = 0;
+          let direction = 1;
+          let intervalId = null;
+
+          const startMoving = () => {
+            intervalId = setInterval(() => {
+              position += 4 * direction;
+              if (position > 85 || position < -85) {
+                direction *= -1; // balik arah
+              }
+              dot.style.transform = `translateX(${position}px)`;
+            }, 30);
+          };
+
+          setTimeout(startMoving, 100);
+
+          // Tombol Ketukan
+          const hitBtn = document.createElement('button');
+          hitBtn.className = "px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-title text-xl rounded-2xl shadow-md transform active:scale-95 transition w-full pulse-effect";
+          hitBtn.innerText = "LOMPAT / KETUK! 🎵";
+
+          let scoreCount = 0;
+          let totalClicks = 0;
+
+          hitBtn.onclick = () => {
+            totalClicks++;
+            // Area hijau ada di tengah, koordinat mendekati 0
+            if (Math.abs(position) < 30) {
+              scoreCount++;
+              playBeep('correct');
+              track.classList.add('bg-emerald-100');
+              setTimeout(() => track.classList.remove('bg-emerald-100'), 200);
+            } else {
+              playBeep('wrong');
+              track.classList.add('bg-red-100');
+              setTimeout(() => track.classList.remove('bg-red-100'), 200);
+            }
+
+            if (totalClicks >= 3) {
+              clearInterval(intervalId);
+              hitBtn.disabled = true;
+              
+              if (scoreCount >= 2) {
+                this.zoneScore += 20;
+                this.showModal('Koordinasi Gerakan Hebat! 🌟', step.explanation, '🤸‍♀️');
+              } else {
+                this.showModal('Coba Lagi, Latihlah Iramamu! 🎶', step.explanation, '🥁');
+              }
+              document.getElementById('zone-score-num').innerText = this.zoneScore;
+              document.getElementById('next-step-btn').classList.remove('hidden');
+            }
+          };
+
+          gameDiv.appendChild(subText);
+          gameDiv.appendChild(track);
+          gameDiv.appendChild(hitBtn);
+          container.appendChild(gameDiv);
+        } else if (this.currentZone === 'C') {
+          // Kebugaran: Simulator Olahraga Sit-Up!
+          const gameDiv = document.createElement('div');
+          gameDiv.className = "w-full max-w-sm flex flex-col items-center gap-4 text-center";
+
+          const subText = document.createElement('p');
+          subText.className = "text-sm text-slate-500 font-bold";
+          subText.innerText = "Ayo bantu Rian melakukan Sit-Up 5 kali dengan benar! Ketuk berulang!";
+
+          // Gambar SVG Karakter Sit Up Sederhana
+          const svgDiv = document.createElement('div');
+          svgDiv.className = "w-44 h-36 bg-indigo-50 border-2 border-slate-200 rounded-2xl flex items-center justify-center relative";
+          
+          const drawKarakter = (isUp) => {
+            const bodyRotation = isUp ? 'rotate(-30deg)' : 'rotate(0deg)';
+            const posTranslate = isUp ? 'translateY(-10px)' : 'translateY(10px)';
+            svgDiv.innerHTML = `
+              <svg viewBox="0 0 100 80" class="w-32 h-28">
+                <!-- Lantai / Matras -->
+                <line x1="10" y1="70" x2="90" y2="70" stroke="#cbd5e1" stroke-width="4" />
+                <!-- Kepala & Badan -->
+                <g style="transform: ${posTranslate} ${bodyRotation}; transform-origin: 50px 65px; transition: all 0.15s;">
+                  <circle cx="50" cy="25" r="8" fill="#fdba74" />
+                  <line x1="50" y1="33" x2="50" y2="60" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" />
+                  <line x1="50" y1="35" x2="65" y2="25" stroke="#fdba74" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <!-- Kaki Ditekuk (Penting untuk Sit Up) -->
+                <line x1="50" y1="60" x2="70" y2="45" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                <line x1="70" y1="45" x2="80" y2="70" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            `;
+          };
+
+          drawKarakter(false);
+
+          const tapBtn = document.createElement('button');
+          tapBtn.className = "px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-title text-base rounded-xl transition w-full shadow transform active:scale-95";
+          tapBtn.innerText = "Lakukan Sit-Up! (0/5)";
+
+          let reps = 0;
+          let stateUp = false;
+
+          tapBtn.onclick = () => {
+            stateUp = !stateUp;
+            drawKarakter(stateUp);
+            playBeep('click');
+
+            if (!stateUp) {
+              reps++;
+              tapBtn.innerText = `Lakukan Sit-Up! (${reps}/5)`;
+              if (reps >= 5) {
+                tapBtn.disabled = true;
+                this.zoneScore += 20;
+                playBeep('correct');
+                this.showModal('Otot Perut Kuat! 🔥', step.explanation, '💪');
+                document.getElementById('zone-score-num').innerText = this.zoneScore;
+                document.getElementById('next-step-btn').classList.remove('hidden');
+              }
+            }
+          };
+
+          gameDiv.appendChild(subText);
+          gameDiv.appendChild(svgDiv);
+          gameDiv.appendChild(tapBtn);
+          container.appendChild(gameDiv);
+        }
+      },
+
+      renderImageIdentify(step, container) {
+        const gameDiv = document.createElement('div');
+        gameDiv.className = "w-full max-w-lg flex flex-col items-center gap-4";
+
+        const introText = document.createElement('p');
+        introText.className = "text-base font-bold text-slate-700 text-center";
+        introText.innerText = step.question;
+        gameDiv.appendChild(introText);
+
+        // Visualisasi grafis SVG dari jenis latihan daripada memakai file eksternal yang rawan error/blokir
+        const svgContainer = document.createElement('div');
+        svgContainer.className = "w-full h-44 bg-slate-100 rounded-2xl flex items-center justify-center border-2 border-slate-200 shadow-inner p-3";
+        svgContainer.innerHTML = step.svgMarkup;
+        gameDiv.appendChild(svgContainer);
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 w-full";
+
+        step.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = "p-3.5 bg-white hover:bg-slate-100 border-2 border-slate-200 rounded-2xl font-semibold text-slate-700 text-sm md:text-base text-left transition transform active:scale-95 shadow-sm";
+          btn.innerText = opt;
+          btn.onclick = () => this.checkChoiceAnswer(btn, opt, step.correct, step.explanation);
+          optionsGrid.appendChild(btn);
+        });
+
+        gameDiv.appendChild(optionsGrid);
+        container.appendChild(gameDiv);
+      },
+
+      nextStep() {
+        playBeep('click');
+        const stepsData = zonesData[this.currentZone];
+        this.currentStep++;
+
+        if (this.currentStep < stepsData.length) {
+          this.loadStep();
+        } else {
+          // Selesai Zona!
+          this.completedZones[this.currentZone] = true;
+          this.scores[this.currentZone] = this.zoneScore;
+
+          // Hitung bintang evaluasi
+          let stars = "⭐";
+          let evalText = "Bagus sekali! Belajar lagi ya agar dapat bintang penuh!";
+          if (this.zoneScore >= 90) {
+            stars = "⭐⭐⭐";
+            evalText = "Luar biasa sempurna! Kamu adalah anak yang sangat sehat dan berpengetahuan luas! Juara!";
+          } else if (this.zoneScore >= 70) {
+            stars = "⭐⭐";
+            evalText = "Sangat bagus! Kamu menguasai materi PJOK dengan sangat baik!";
+          }
+
+          document.getElementById('result-score').innerText = this.zoneScore;
+          document.getElementById('result-stars').innerText = stars;
+          document.getElementById('result-evaluation').innerText = evalText;
+
+          document.getElementById('screen-zone-play').classList.add('hidden');
+          document.getElementById('screen-result').classList.remove('hidden');
+          playBeep('win');
+        }
+      },
+
+      showModal(title, text, icon = '💡') {
+        document.getElementById('modal-icon').innerText = icon;
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-text').innerText = text;
+        document.getElementById('explanation-modal').classList.remove('hidden');
+      },
+
+      closeModal() {
+        playBeep('click');
+        document.getElementById('explanation-modal').classList.add('hidden');
+      },
+
+      checkCertificate() {
+        playBeep('win');
+        document.getElementById('cert-player-name').innerText = this.playerName.toUpperCase();
+        
+        let totalScore = Object.values(this.scores).reduce((a, b) => a + b, 0);
+        document.getElementById('cert-score').innerText = totalScore;
+
+        let totalStarsNum = Math.floor(totalScore / 30);
+        let starStr = "⭐".repeat(Math.max(4, totalStarsNum));
+        document.getElementById('cert-stars').innerText = starStr;
+
+        document.getElementById('screen-map').classList.add('hidden');
+        document.getElementById('screen-certificate').classList.remove('hidden');
+      }
+    };
+
+    // --- DATA KURIKULUM PJOK KELAS 3 (ZONA A, B, C, D) ---
+    const zonesData = {
+      // A. AKTIVITAS GERAK BERIRAMA
+      A: [
+        {
+          title: "Nama Lain Senam Irama",
+          desc: "Setiap senam tentu memiliki nama ilmiah atau nama terkenalnya.",
+          type: "multiple-choice",
+          question: "Apakah nama istilah lain untuk Senam Irama?",
+          options: ["Senam Ritmik", "Senam Lantai", "Senam Ketangkasan", "Senam Yoga"],
+          correct: "Senam Ritmik",
+          explanation: "Senam irama disebut juga senam ritmik karena seluruh gerakannya dilakukan selaras dengan irama musik atau ketukan."
+        },
+        {
+          title: "Fungsi Musik Pengiring",
+          desc: "Musik membuat senam terasa lebih menyenangkan dan teratur.",
+          type: "multiple-choice",
+          question: "Apa fungsi utama dari musik pengiring dalam senam irama?",
+          options: ["Membuat badan mengantuk", "Memberikan irama ketukan dan menyelaraskan gerakan", "Membuat gerakan menjadi sangat cepat", "Menghibur penonton saja"],
+          correct: "Memberikan irama ketukan dan menyelaraskan gerakan",
+          explanation: "Iringan musik berfungsi sebagai panduan ketukan agar gerakan pesenam serasi, teratur, kompak, dan penuh semangat!"
+        },
+        {
+          title: "Mencocokkan Musik Senam",
+          desc: "Mengelompokkan peran musik dalam rangkaian senam.",
+          type: "drag-and-drop",
+          targets: [
+            { name: "Fungsi Musik" },
+            { name: "Bukan Fungsi Musik" }
+          ],
+          items: ["Menyelaraskan Gerak", "Menambah Semangat", "Membuat Lelah", "Mengacaukan Langkah"],
+          matches: {
+            "Menyelaraskan Gerak": "Fungsi Musik",
+            "Menambah Semangat": "Fungsi Musik",
+            "Membuat Lelah": "Bukan Fungsi Musik",
+            "Mengacaukan Langkah": "Bukan Fungsi Musik"
+          },
+          explanation: "Musik berguna untuk penyelarasan gerakan, penyemangat, dan penentu tempo/irama gerakan."
+        },
+        {
+          title: "Permainan Ketukan Irama",
+          desc: "Mari uji koordinasi ketukan gerakan senam iramamu!",
+          type: "interactive-action",
+          explanation: "Luar biasa! Melatih kepekaan irama sangat penting agar gerakan langkah kaki dan ayunan tanganmu selaras saat melakukan senam irama sesungguhnya."
+        },
+        {
+          title: "Sikap Awal & Tujuan Senam",
+          desc: "Mari perhatikan tata cara memulai senam dengan benar.",
+          type: "multiple-choice",
+          question: "Bagaimanakah sikap awal tubuh saat akan melakukan gerakan berjalan di tempat?",
+          options: ["Tidur terlentang", "Berdiri tegak, pandangan ke depan, tangan di samping badan", "Membungkuk ke arah lantai", "Duduk bersila dengan santai"],
+          correct: "Berdiri tegak, pandangan ke depan, tangan di samping badan",
+          explanation: "Sikap awal berjalan di tempat yang benar adalah berdiri tegak, pandangan lurus ke depan, serta merapatkan tangan di samping paha."
+        }
+      ],
+
+      // B. AKTIVITAS PERMAINAN DAN OLAHRAGA AIR
+      B: [
+        {
+          title: "Hal Penting Setelah Berenang",
+          desc: "Kebersihan dan kesehatan kulit sangat penting dijaga setelah dari kolam renang.",
+          type: "multiple-choice",
+          question: "Apakah hal pertama yang wajib kita lakukan setelah selesai berenang?",
+          options: ["Langsung tidur siang", "Membilas tubuh dengan air bersih (mandi) lalu mengeringkan badan", "Membeli makanan pedas", "Langsung bermain game di kamar"],
+          correct: "Membilas tubuh dengan air bersih (mandi) lalu mengeringkan badan",
+          explanation: "Membilas tubuh berguna membersihkan sisa kaporit kolam agar kulit tidak gatal, dilanjutkan mengeringkan badan agar tidak kedinginan."
+        },
+        {
+          title: "Meluncur & Gaya Dada",
+          desc: "Gerakan awal meluncur menentukan kelancaran renangmu.",
+          type: "multiple-choice",
+          question: "Bagaimanakah posisi kedua lengan saat melakukan teknik gerakan meluncur di air?",
+          options: ["Lurus ke depan rapat sejajar", "Ditekuk di pinggang", "Melambai ke atas udara", "Membuka lebar ke samping"],
+          correct: "Lurus ke depan rapat sejajar",
+          explanation: "Posisi lengan lurus ke depan rapat (sejajar permukaan air) membuat hambatan air berkurang sehingga tubuh dapat meluncur jauh."
+        },
+        {
+          title: "Nama Lain & Ciri Gaya Dada",
+          desc: "Gaya dada memiliki sebutan unik di kehidupan sehari-hari.",
+          type: "multiple-choice",
+          question: "Renang gaya dada sering juga disebut dengan istilah gaya apa?",
+          options: ["Gaya Kupu-Kupu", "Gaya Katak", "Gaya Bebas", "Gaya Lumba-Lumba"],
+          correct: "Gaya Katak",
+          explanation: "Disebut gaya katak (frog stroke) karena cara kayuhan kaki menendang dan bukaan lengan meniru cara katak berenang di air."
+        },
+        {
+          title: "Mengidentifikasi Posisi Start",
+          desc: "Mari amati gambar posisi start meluncur ini.",
+          type: "image-identify",
+          svgMarkup: `
+            <svg viewBox="0 0 200 120" class="w-full h-full">
+              <!-- Air Kolam -->
+              <rect x="0" y="70" width="200" height="50" fill="#38bdf8" opacity="0.6"/>
+              <path d="M 0 70 Q 25 65 50 70 T 100 70 T 150 70 T 200 70" fill="none" stroke="#0284c7" stroke-width="3"/>
+              <!-- Tepi Kolam -->
+              <rect x="0" y="50" width="40" height="70" fill="#94a3b8" />
+              <!-- Karakter membungkuk siap meluncur -->
+              <circle cx="55" cy="40" r="10" fill="#fdba74"/>
+              <!-- Tubuh condong -->
+              <line x1="40" y1="65" x2="48" y2="52" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+              <line x1="48" y1="52" x2="68" y2="48" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+              <!-- Tangan lurus depan -->
+              <line x1="68" y1="48" x2="90" y2="48" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          `,
+          question: "Berdasarkan gambar di atas, posisi start atau sikap awal renang gaya dada dilakukan dengan cara?",
+          options: [
+            "Berdiri tegak menghadap jalan raya",
+            "Membungkuk di tepi kolam, tangan lurus ke depan siap meluncur",
+            "Tidur terlentang di dalam air terdalam",
+            "Melompat berputar-putar di atas papan tinggi"
+          ],
+          correct: "Membungkuk di tepi kolam, tangan lurus ke depan siap meluncur",
+          explanation: "Posisi start gaya dada dilakukan dengan membungkukkan badan di tepi kolam, pandangan ke air, tangan lurus ke depan mengarah ke air untuk meluncur."
+        },
+        {
+          title: "Aturan & Keselamatan Kolam",
+          desc: "Keamanan diri adalah hal terpenting di air.",
+          type: "multiple-choice",
+          question: "Mengapa anak-anak yang belum lancar berenang dilarang berenang di kolam yang dalam?",
+          options: [
+            "Karena air kolam dalam sangat dingin",
+            "Sangat berbahaya dan berisiko tenggelam",
+            "Agar bajunya tidak terlalu basah",
+            "Karena kolam dalam hanya untuk ikan"
+          ],
+          correct: "Sangat berbahaya dan berisiko tenggelam",
+          explanation: "Anak-anak yang belum terampil berenang belum mampu menjaga posisi mengapung dengan stabil sehingga mudah tenggelam di kolam dalam."
+        }
+      ],
+
+      // C. AKTIVITAS KEBUGARAN UNTUK KESEHATAN
+      C: [
+        {
+          title: "Latihan Kekuatan Otot",
+          desc: "Otot yang kuat mempermudah kita melakukan aktivitas sehari-hari.",
+          type: "multiple-choice",
+          question: "Latihan apakah yang paling tepat untuk melatih kekuatan otot perut kita?",
+          options: ["Sit-Up", "Push-Up", "Jalan Santai", "Mendorong Tembok"],
+          correct: "Sit-Up",
+          explanation: "Gerakan mengangkat tubuh bagian atas pada latihan sit-up memfokuskan kontraksi pada otot perut sehingga membuatnya kuat."
+        },
+        {
+          title: "Posisi Kaki yang Benar",
+          desc: "Kunci keselamatan dan efektivitas latihan kebugaran.",
+          type: "multiple-choice",
+          question: "Bagaimanakah posisi kaki yang benar saat kita sedang melakukan latihan Sit-Up?",
+          options: ["Kaki diluruskan kaku ke atas", "Kedua lutut ditekuk dengan telapak kaki menapak lantai", "Satu kaki ditekuk di atas kepala", "Kaki bebas menendang-nendang"],
+          correct: "Kedua lutut ditekuk dengan telapak kaki menapak lantai",
+          explanation: "Lutut harus ditekuk agar mengurangi beban berlebih pada tulang belakang bawah dan memfokuskan kerja otot perut."
+        },
+        {
+          title: "Mengelompokkan Jenis Latihan",
+          desc: "Setiap latihan melatih bagian tubuh yang berbeda-beda.",
+          type: "drag-and-drop",
+          targets: [
+            { name: "Kekuatan Otot Lengan" },
+            { name: "Kekuatan Otot Kaki" }
+          ],
+          items: ["Push-Up", "Saling Mendorong Berpasangan", "Lari Naik Turun Tangga", "Lompat Tali"],
+          matches: {
+            "Push-Up": "Kekuatan Otot Lengan",
+            "Saling Mendorong Berpasangan": "Kekuatan Otot Lengan",
+            "Lari Naik Turun Tangga": "Kekuatan Otot Kaki",
+            "Lompat Tali": "Kekuatan Otot Kaki"
+          },
+          explanation: "Push-up dan latihan mendorong berpasangan melatih otot lengan/dada, sedangkan lari tangga dan lompat tali melatih otot kaki."
+        },
+        {
+          title: "Simulator Sit-Up Rian",
+          desc: "Mari bantu Rian melatih kebugaran tubuhnya hari ini!",
+          type: "interactive-action",
+          explanation: "Hebat! Latihan sit-up teratur memperkuat otot perut kita agar postur tubuh tetap tegak dan sehat."
+        },
+        {
+          title: "Manfaat Pendinginan",
+          desc: "Olahraga harus ditutup dengan cara yang benar.",
+          type: "multiple-choice",
+          question: "Apa manfaat penting melakukan gerakan pendinginan setelah kita selesai berolahraga?",
+          options: [
+            "Menurunkan detak jantung secara bertahap dan mencegah pegal otot",
+            "Membuat badan semakin lelah",
+            "Meningkatkan suhu tubuh agar semakin panas",
+            "Agar langsung merasa lapar"
+          ],
+          correct: "Menurunkan detak jantung secara bertahap dan mencegah pegal otot",
+          explanation: "Pendinginan (cooling down) membantu aliran darah kembali normal secara bertahap dan mencegah penumpukan asam laktat penyebab pegal otot."
+        }
+      ],
+
+      // D. AKTIVITAS FISIK DAN POLA HIDUP SEHAT
+      D: [
+        {
+          title: "Pengertian Gizi Seimbang",
+          desc: "Tubuh sehat bermula dari apa yang kita makan sehari-hari.",
+          type: "multiple-choice",
+          question: "Apakah yang dimaksud dengan konsep Gizi Seimbang?",
+          options: [
+            "Makanan yang hanya berisi sayuran hijau saja",
+            "Susunan makanan sehari-hari yang mengandung zat gizi dalam jenis dan jumlah yang sesuai kebutuhan tubuh",
+            "Makan dalam jumlah sebanyak-banyaknya hingga sangat kenyang",
+            "Hanya makan nasi dan lauk pauk tanpa minum air"
+          ],
+          correct: "Susunan makanan sehari-hari yang mengandung zat gizi dalam jenis dan jumlah yang sesuai kebutuhan tubuh",
+          explanation: "Gizi seimbang mencakup zat tenaga (karbohidrat), zat pembangun (protein), serta zat pengatur (vitamin & mineral) sesuai porsi tubuh."
+        },
+        {
+          title: "Membatasi Makanan Cepat Saji",
+          desc: "Mengenali makanan sehat dan tidak sehat bagi tubuh.",
+          type: "multiple-choice",
+          question: "Mengapa kita harus membatasi konsumsi makanan cepat saji (junk food)?",
+          options: [
+            "Karena harganya sangat murah",
+            "Mengandung banyak lemak jenuh, garam tinggi, dan minim zat gizi baik bagi pertumbuhan",
+            "Sangat baik untuk memanjangkan rambut kita",
+            "Karena membuat tidur kita menjadi sangat lama"
+          ],
+          correct: "Mengandung banyak lemak jenuh, garam tinggi, dan minim zat gizi baik bagi pertumbuhan",
+          explanation: "Makanan cepat saji jika dikonsumsi berlebihan dapat memicu obesitas dan mengganggu pertumbuhan karena kekurangan gizi alami."
+        },
+        {
+          title: "Piring Gizi Seimbang",
+          desc: "Mari susun isi piring makanmu dengan gizi seimbang yang sempurna!",
+          type: "drag-and-drop",
+          targets: [
+            { name: "Sumber Karbohidrat & Energi" },
+            { name: "Sumber Protein & Zat Pembangun" }
+          ],
+          items: ["Nasi Putih", "Kentang Rebus", "Daging Ayam", "Ikan Goreng"],
+          matches: {
+            "Nasi Putih": "Sumber Karbohidrat & Energi",
+            "Kentang Rebus": "Sumber Karbohidrat & Energi",
+            "Daging Ayam": "Sumber Protein & Zat Pembangun",
+            "Ikan Goreng": "Sumber Protein & Zat Pembangun"
+          },
+          explanation: "Nasi dan kentang merupakan karbohidrat (sumber tenaga), sedangkan ayam dan ikan merupakan protein (zat pembangun tubuh)."
+        },
+        {
+          title: "Waktu Tidur & Aktivitas Sehat",
+          desc: "Kesehatan jantung dan pemulihan tubuh kita.",
+          type: "multiple-choice",
+          question: "Berapakah waktu tidur malam yang ideal dan cukup untuk anak usia Sekolah Dasar (SD) seperti kita?",
+          options: ["3-4 jam sehari", "9-11 jam sehari", "18-20 jam sehari", "Satu jam saja"],
+          correct: "9-11 jam sehari",
+          explanation: "Anak usia sekolah membutuhkan waktu tidur 9-11 jam sehari agar pertumbuhan fisik dan otak mereka dapat berkembang maksimal selama beristirahat."
+        },
+        {
+          title: "Kegiatan Baik di Waktu Luang",
+          desc: "Memanfaatkan waktu kosong demi kesehatan tubuh dan mental.",
+          type: "multiple-choice",
+          question: "Manakah kegiatan terbaik yang sebaiknya kita lakukan untuk mengisi waktu luang agar tubuh tetap bugar?",
+          options: [
+            "Menonton televisi seharian tanpa bergerak",
+            "Berolahraga ringan di taman bersama keluarga atau membaca buku bermanfaat",
+            "Bermain game online hingga larut malam",
+            "Tidur dari pagi hingga malam hari"
+          ],
+          correct: "Berolahraga ringan di taman bersama keluarga atau membaca buku bermanfaat",
+          explanation: "Mengisi waktu luang dengan olahraga ringan seperti bermain sepeda atau membaca buku sangat menyegarkan pikiran dan menguatkan jantung kita."
+        }
+      ]
+    };
+
+    // Jalankan inisialisasi Audio saat interaksi pertama agar diijinkan peramban
+    document.addEventListener('click', () => {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
